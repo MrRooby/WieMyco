@@ -80,7 +80,6 @@ class _GalleryScreenState extends State<GalleryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Galeria'),
-        backgroundColor: Colors.green,
         actions: [
           PopupMenuButton<GallerySortOption>(
             icon: const Icon(Icons.sort),

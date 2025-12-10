@@ -46,6 +46,7 @@ class _MapScreenState extends State<MapScreen> {
     }
 
     Position position = await Geolocator.getCurrentPosition();
+    if (!mounted) return;
     setState(() {
       _initialPosition = LatLng(position.latitude, position.longitude);
     });
@@ -74,7 +75,6 @@ class _MapScreenState extends State<MapScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mapa Zbiorów'),
-        backgroundColor: Colors.green,
       ),
       body: GoogleMap(
         initialCameraPosition: CameraPosition(

@@ -1,6 +1,9 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../models/mushroom.dart';
 import '../models/mushroom_data.dart';
+import '../services/image_service.dart';
 import 'mushroom_detail_screen.dart';
 
 class AtlasListScreen extends StatefulWidget {
@@ -26,6 +29,7 @@ class _AtlasListScreenState extends State<AtlasListScreen> {
     super.initState();
     _filteredMushrooms = _mushrooms;
     _searchController.addListener(_filterMushrooms);
+    // Trigger background download if needed, but we will load on demand in list
   }
 
   void _filterMushrooms() {
@@ -99,7 +103,6 @@ class _AtlasListScreenState extends State<AtlasListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.isSelectionMode ? 'Wybierz grzyba' : 'Atlas Grzybów'),
-        backgroundColor: Colors.green,
         actions: [
           Builder(
             builder: (context) => IconButton(
@@ -114,7 +117,7 @@ class _AtlasListScreenState extends State<AtlasListScreen> {
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.green),
+              decoration: BoxDecoration(color: Color(0xFF2E7D32)),
               child: Text('Filtry', style: TextStyle(color: Colors.white, fontSize: 24)),
             ),
             const Padding(
@@ -190,9 +193,33 @@ class _AtlasListScreenState extends State<AtlasListScreen> {
                   child: ListTile(
                     leading: Stack(
                       children: [
-                        CircleAvatar(
-                          backgroundImage: NetworkImage(mushroom.imageUrl),
-                          radius: 25,
+                        FutureBuilder<File?>(
+                          future: ImageService().getOrDownloadImage(mushroom.id, mushroom.imageUrl),
+                          builder: (context, snapshot) {
+                            if (snapshot.hasData && snapshot.data != null) {
+                              return Container(
+                                width: 50,
+                                height: 50,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  image: DecorationImage(
+                                    image: FileImage(snapshot.data!),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              return Container(
+                                width: 50,
+                                height: 50,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey[100],
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(Icons.image, color: Colors.grey, size: 20),
+                              );
+                            }
+                          },
                         ),
                         Positioned(
                           right: 0,

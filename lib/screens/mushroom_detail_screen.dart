@@ -1,5 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../models/mushroom.dart';
+import '../services/image_service.dart';
 
 class MushroomDetailScreen extends StatelessWidget {
   final Mushroom mushroom;
@@ -52,22 +55,32 @@ class MushroomDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(mushroom.name),
-        backgroundColor: Colors.green,
       ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.network(
-              mushroom.imageUrl,
-              width: double.infinity,
-              height: 250,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => Container(
-                height: 250,
-                color: Colors.grey,
-                child: const Center(child: Icon(Icons.error)),
-              ),
+            FutureBuilder<File?>(
+              future: ImageService().getOrDownloadImage(mushroom.id, mushroom.imageUrl),
+              builder: (context, snapshot) {
+                if (snapshot.hasData && snapshot.data != null) {
+                  return Image.file(
+                    snapshot.data!,
+                    width: double.infinity,
+                    height: 250,
+                    fit: BoxFit.cover,
+                    gaplessPlayback: true,
+                  );
+                } else {
+                  return Container(
+                    height: 250,
+                    color: Colors.grey[200],
+                    child: const Center(
+                      child: Icon(Icons.image, size: 50, color: Colors.grey),
+                    ),
+                  );
+                }
+              },
             ),
             Container(
               width: double.infinity,

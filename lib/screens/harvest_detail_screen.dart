@@ -48,7 +48,6 @@ class _HarvestDetailScreenState extends State<HarvestDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(_harvest.mushroomName),
-        backgroundColor: Colors.green,
         actions: [
           IconButton(
             icon: const Icon(Icons.edit),

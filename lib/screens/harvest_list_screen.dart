@@ -82,7 +82,6 @@ class _HarvestListScreenState extends State<HarvestListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Moje Zbiory'),
-        backgroundColor: Colors.green,
         actions: [
           PopupMenuButton<SortOption>(
             icon: const Icon(Icons.sort),

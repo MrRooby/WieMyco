@@ -209,7 +209,6 @@ class _AddHarvestScreenState extends State<AddHarvestScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.harvestToEdit != null ? 'Edytuj zbiór' : 'Dodaj znalezisko'),
-        backgroundColor: Colors.green,
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
