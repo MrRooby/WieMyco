@@ -57,7 +57,3 @@ Aby uruchomić projekt lokalnie, wykonaj następujące kroki:
     ```bash
     flutter run
     ```
-
-## Autor
-
-Projekt stworzony w ramach nauki i rozwoju umiejętności programistycznych we Flutterze.
